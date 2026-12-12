@@ -1,19 +1,33 @@
-# React + Vite
+# SplitIt – Frontend почетни податоци
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Овој пакет содржи само пример податоци според скратената проектна спецификација (точка 6 и 6.1). Нема готови React компоненти, функции за бизнис логика или backend.
 
-Currently, two official plugins are available:
+## Како да ги користите
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Отпакувајте го ZIP фајлот.
+2. Копирајте го `src/data/` во `src/` на вашиот Vite React проект (да добиете `src/data/`).
 
-## React Compiler
+Пример за import од `src/App.jsx`:
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+```jsx
+import { friends } from "./data/friends.js";
+```
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+Сите колекции се достапни и преку `./data/index.js`. Користете ги како почетни вредности во State; не ги менувајте директно изворните листи. ID се броеви и се уникатни во рамки на колекцијата; поврзувајте записи преку ID. При додавање нов запис, доделете нов уникатен ID.
 
-## Expanding the ESLint configuration
+## Колекции
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Датотека | Број записи |
+|---|---:|
+| `friends.js` | 8 |
+| `groups.js` | 4 |
+| `groupMembers.js` | 15 |
+| `expenses.js` | 6 |
+| `expenseShares.js` | 20 |
+| `settlements.js` | 3 |
+
+## Почетни сценарија
+
+Група #1 има неподмирени долгови; #2 е целосно подмирена; #3 има пример за поделба со остаток и платец кој не учествува во поделбата на еден трошок; #4 нема трошоци. Балансите и предлозите за плаќања не се дадени како готови податоци.
+
+Сите имиња и записи се демонстративни. Податоците може да ги дополните според барањата на проектот.
