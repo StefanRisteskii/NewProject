@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { groups as initialGroups, groupMembers, expenses } from "../data";
+import { groups as groupMembers, expenses } from "../data";
 import GroupCard from "../components/GroupCard";
 
-function GroupsPage({ onOpenGroup }) {
-    const [groups, setGroups] = useState(initialGroups);
+function GroupsPage({ groups, setGroups, onOpenGroup }) {
     const [search, setSearch] = useState("");
     const [name, setName] = useState("");
     const [date, setDate] = useState("");
