@@ -1,9 +1,7 @@
 import { useState } from "react";
-import { friends as initialFriends } from "../data";
 import FriendCard from "../components/FriendCard";
 
-function FriendsPage() {
-    const [friends, setFriends] = useState(initialFriends);
+function FriendsPage({ friends, onAddFriend }) {
     const [search, setSearch] = useState("");
     const [name, setName] = useState("");
     const [nickname, setNickname] = useState("");
@@ -41,7 +39,7 @@ function FriendsPage() {
             name: cleanName,
             nickname: cleanNick,
         };
-        setFriends([...friends, newFriend]);
+        onAddFriend(newFriend);
         setName("");
         setNickname("");
         setError("");
@@ -75,7 +73,9 @@ function FriendsPage() {
             {filtered.length === 0 ? (
                 <p>Нема резултати.</p>
             ) : (
-                filtered.map((f) => <FriendCard key={f.id} friend={f} />)
+                <div className="card-grid">
+                    {filtered.map((f) => <FriendCard key={f.id} friend={f} />)}
+                </div>
             )}
         </div>
     );
