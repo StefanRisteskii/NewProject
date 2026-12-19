@@ -10,7 +10,7 @@ function Header() {
         <NavLink to="/friends">Пријатели</NavLink>
         <NavLink to="/groups">Групи</NavLink>
         <NavLink to="/group-details">Детали</NavLink>
-        <NavLink to="/settlements">Намирувања</NavLink>
+        <NavLink to="/settlements">Settle Up</NavLink>
       </nav>
     </header>
   );
