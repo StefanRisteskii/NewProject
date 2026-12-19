@@ -1,9 +1,15 @@
 import { useState } from "react";
-import { groups as initialGroups, groupMembers, expenses } from "../data";
+import { useNavigate } from "react-router-dom";
 import GroupCard from "../components/GroupCard";
 
-function GroupsPage({ onOpenGroup }) {
-    const [groups, setGroups] = useState(initialGroups);
+function GroupsPage({
+    groups,
+    groupMembers,
+    expenses,
+    onAddGroup,
+    onOpenGroup,
+}) {
+    const navigate = useNavigate();
     const [search, setSearch] = useState("");
     const [name, setName] = useState("");
     const [date, setDate] = useState("");
@@ -35,7 +41,7 @@ function GroupsPage({ onOpenGroup }) {
         }
 
         const newGroup = { id: Date.now(), name: cleanName, date };
-        setGroups([...groups, newGroup]);
+        onAddGroup(newGroup);
         setName("");
         setDate("");
         setError("");
@@ -70,15 +76,20 @@ function GroupsPage({ onOpenGroup }) {
             {filtered.length === 0 ? (
                 <p>Нема резултати.</p>
             ) : (
-                filtered.map((g) => (
-                    <GroupCard
-                        key={g.id}
-                        group={g}
-                        memberCount={memberCount(g.id)}
-                        total={total(g.id)}
-                        onOpen={onOpenGroup}
-                    />
-                ))
+                <div className="card-grid">
+                    {filtered.map((g) => (
+                        <GroupCard
+                            key={g.id}
+                            group={g}
+                            memberCount={memberCount(g.id)}
+                            total={total(g.id)}
+                            onOpen={(id) => {
+                                onOpenGroup(id);
+                                navigate("/group-details");
+                            }}
+                        />
+                    ))}
+                </div>
             )}
         </div>
     );
