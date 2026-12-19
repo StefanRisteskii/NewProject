@@ -1,4 +1,30 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+function RenameGroupForm({ group, onRename }) {
+  const [name, setName] = useState(group.name);
+  const [error, setError] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const cleanName = name.trim();
+    if (cleanName.length < 3) {
+      setError("Името мора да има најмалку 3 карактери.");
+      return;
+    }
+    onRename(group.id, cleanName);
+    setName(cleanName);
+    setError("");
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input value={name} onChange={(e) => setName(e.target.value)} />
+      <button type="submit">Промени име</button>
+      {error && <p style={{ color: "red" }}>{error}</p>}
+    </form>
+  );
+}
 
 function GroupDetailsPage({
   groups,
@@ -8,6 +34,7 @@ function GroupDetailsPage({
   expenseShares,
   selectedGroupId,
   onSelectGroup,
+  onRename,
 }) {
   useEffect(() => {
     if (selectedGroupId === null && groups.length > 0) {
@@ -20,6 +47,7 @@ function GroupDetailsPage({
   if (!selectedGroup) {
     return (
       <section className="page">
+        <Link to="/groups">← Назад кон Groups</Link>
         <h1>Детали за група</h1>
         <p className="empty-state">Невалидна или неодбрана група.</p>
       </section>
@@ -37,6 +65,7 @@ function GroupDetailsPage({
 
   return (
     <section className="page">
+      <Link to="/groups">← Назад кон Groups</Link>
       <h1>Детали за група</h1>
       <div className="group-selector">
         <label htmlFor="group-select">Избрана група</label>
@@ -54,6 +83,7 @@ function GroupDetailsPage({
       </div>
 
       <h2>{selectedGroup.name}</h2>
+      <RenameGroupForm key={selectedGroup.id} group={selectedGroup} onRename={onRename} />
       <p>Датум: {selectedGroup.date}</p>
       <p>Вкупни трошоци: {total}</p>
 

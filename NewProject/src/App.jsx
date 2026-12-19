@@ -4,7 +4,6 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import FriendsPage from "./pages/FriendsPage";
 import GroupsPage from "./pages/GroupsPage";
-import GroupDetailsPage from "./pages/GroupDetailsPage";
 import SettlementsPage from "./pages/SettlementsPage";
 import {
   friends as initialFriends,
@@ -18,6 +17,7 @@ import { createExpenseRecords, validateExpense } from "./utils/expenseRecords.js
 import { nextId } from "./utils/nextId.js";
 import { createSettlementRecord } from "./utils/settlementRecords.js";
 import "./App.css";
+import GroupDetailsPage from "./pages/GroupDetailsPage";
 
 function App() {
   const [state, setState] = useState({
@@ -56,6 +56,18 @@ function App() {
           ...current.data.groups,
           { ...group, id: group.id ?? nextId(current.data.groups) },
         ],
+      },
+    }));
+  };
+
+  const renameGroup = (id, name) => {
+    setState((current) => ({
+      ...current,
+      data: {
+        ...current.data,
+        groups: current.data.groups.map((group) =>
+          group.id === id ? { ...group, name } : group
+        ),
       },
     }));
   };
@@ -159,6 +171,7 @@ function App() {
                 <GroupDetailsPage
                   {...data}
                   onSelectGroup={selectGroup}
+                  onRename={renameGroup}
                   onAddGroupMember={addGroupMember}
                   onAddExpense={addExpense}
                 />
