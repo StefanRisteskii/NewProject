@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -14,73 +14,123 @@ import {
   expenseShares as initialExpenseShares,
   settlements as initialSettlements,
 } from "./data";
+import { createExpenseRecords, validateExpense } from "./utils/expenseRecords.js";
+import { nextId } from "./utils/nextId.js";
+import { createSettlementRecord } from "./utils/settlementRecords.js";
 import "./App.css";
 
-const nextId = (items) =>
-  items.reduce((highest, item) => Math.max(highest, item.id), 0) + 1;
-
 function App() {
-  const [friends, setFriends] = useState(initialFriends);
-  const [groups, setGroups] = useState(initialGroups);
-  const [groupMembers, setGroupMembers] = useState(initialGroupMembers);
-  const [expenses, setExpenses] = useState(initialExpenses);
-  const [expenseShares, setExpenseShares] = useState(initialExpenseShares);
-  const [settlements, setSettlements] = useState(initialSettlements);
-  const [selectedGroupId, setSelectedGroupId] = useState(null);
+  const [state, setState] = useState({
+    data: {
+      friends: initialFriends,
+      groups: initialGroups,
+      groupMembers: initialGroupMembers,
+      expenses: initialExpenses,
+      expenseShares: initialExpenseShares,
+      settlements: initialSettlements,
+      selectedGroupId: null,
+    },
+    settlementError: "",
+  });
+  const { data, settlementError } = state;
 
   const addFriend = (friend) => {
-    setFriends((current) => [
+    setState((current) => ({
       ...current,
-      { ...friend, id: friend.id ?? nextId(current) },
-    ]);
+      data: {
+        ...current.data,
+        friends: [
+          ...current.data.friends,
+          { ...friend, id: friend.id ?? nextId(current.data.friends) },
+        ],
+      },
+    }));
   };
 
   const addGroup = (group) => {
-    setGroups((current) => [
+    setState((current) => ({
       ...current,
-      { ...group, id: group.id ?? nextId(current) },
-    ]);
+      data: {
+        ...current.data,
+        groups: [
+          ...current.data.groups,
+          { ...group, id: group.id ?? nextId(current.data.groups) },
+        ],
+      },
+    }));
   };
 
   const addGroupMember = (groupMember) => {
-    setGroupMembers((current) => [
+    setState((current) => ({
       ...current,
-      { ...groupMember, id: groupMember.id ?? nextId(current) },
-    ]);
+      data: {
+        ...current.data,
+        groupMembers: [
+          ...current.data.groupMembers,
+          { ...groupMember, id: groupMember.id ?? nextId(current.data.groupMembers) },
+        ],
+      },
+    }));
   };
 
-  const addExpense = (expense) => {
-    setExpenses((current) => [
-      ...current,
-      { ...expense, id: expense.id ?? nextId(current) },
-    ]);
+  const addExpense = (expenseInput) => {
+    const errors = validateExpense(expenseInput, data);
+
+    if (Object.keys(errors).length > 0) {
+      return { success: false, errors };
+    }
+
+    const input = {
+      ...expenseInput,
+      description: expenseInput.description.trim(),
+      participantIds: [...expenseInput.participantIds],
+    };
+
+    setState((current) => {
+      const records = createExpenseRecords(
+        input,
+        current.data.expenses,
+        current.data.expenseShares,
+      );
+
+      return {
+        ...current,
+        data: {
+          ...current.data,
+          expenses: [...current.data.expenses, records.expense],
+          expenseShares: [...current.data.expenseShares, ...records.expenseShares],
+        },
+      };
+    });
+
+    return { success: true };
   };
 
-  const addExpenseShare = (expenseShare) => {
-    setExpenseShares((current) => [
-      ...current,
-      { ...expenseShare, id: expenseShare.id ?? nextId(current) },
-    ]);
+  const addSettlement = (payment) => {
+    const input = { ...payment };
+
+    setState((current) => {
+      const result = createSettlementRecord(input, current.data);
+      if (!result.success) {
+        return { ...current, settlementError: result.error };
+      }
+
+      return {
+        data: {
+          ...current.data,
+          settlements: [...current.data.settlements, result.settlement],
+        },
+        settlementError: "",
+      };
+    });
   };
 
-  const addSettlement = (settlement) => {
-    setSettlements((current) => [
-      ...current,
-      { ...settlement, id: settlement.id ?? nextId(current) },
-    ]);
-  };
-
-  const openGroup = (groupId) => setSelectedGroupId(groupId);
-
-  const sharedProps = {
-    friends,
-    groups,
-    groupMembers,
-    expenses,
-    expenseShares,
-    settlements,
-    selectedGroupId,
-  };
+  const selectGroup = useCallback((groupId) => {
+    setState((current) => ({
+      data: { ...current.data, selectedGroupId: groupId },
+      settlementError: "",
+    }));
+  }, []);
 
   return (
     <BrowserRouter>
@@ -91,15 +141,15 @@ function App() {
             <Route path="/" element={<Navigate to="/groups" replace />} />
             <Route
               path="/friends"
-              element={<FriendsPage {...sharedProps} onAddFriend={addFriend} />}
+              element={<FriendsPage {...data} onAddFriend={addFriend} />}
             />
             <Route
               path="/groups"
               element={
                 <GroupsPage
-                  {...sharedProps}
+                  {...data}
                   onAddGroup={addGroup}
-                  onOpenGroup={openGroup}
+                  onOpenGroup={selectGroup}
                 />
               }
             />
@@ -107,11 +157,10 @@ function App() {
               path="/group-details"
               element={
                 <GroupDetailsPage
-                  {...sharedProps}
-                  onSelectGroup={setSelectedGroupId}
+                  {...data}
+                  onSelectGroup={selectGroup}
                   onAddGroupMember={addGroupMember}
                   onAddExpense={addExpense}
-                  onAddExpenseShare={addExpenseShare}
                 />
               }
             />
@@ -119,9 +168,10 @@ function App() {
               path="/settlements"
               element={
                 <SettlementsPage
-                  {...sharedProps}
-                  onSelectGroup={setSelectedGroupId}
+                  {...data}
+                  onSelectGroup={selectGroup}
                   onAddSettlement={addSettlement}
+                  settlementError={settlementError}
                 />
               }
             />
