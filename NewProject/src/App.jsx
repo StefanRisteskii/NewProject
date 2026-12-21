@@ -85,6 +85,19 @@ function App() {
     }));
   };
 
+  const removeGroupMember = (groupId, friendId) => {
+    setState((current) => ({
+      ...current,
+      data: {
+        ...current.data,
+        groupMembers: current.data.groupMembers.filter(
+          (member) =>
+            !(member.groupId === groupId && member.friendId === friendId)
+        ),
+      },
+    }));
+  };
+
   const addExpense = (expenseInput) => {
     const errors = validateExpense(expenseInput, data);
 
@@ -173,6 +186,7 @@ function App() {
                   onSelectGroup={selectGroup}
                   onRename={renameGroup}
                   onAddGroupMember={addGroupMember}
+                  onRemoveGroupMember={removeGroupMember}
                   onAddExpense={addExpense}
                 />
               }
