@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  calculateGroupBalances,
+  calculateTotalExpenses,
+  calculateTotalRemainingDebt,
+} from "../utils/groupBalances.js";
 
 function RenameGroupForm({ group, onRename }) {
   const [name, setName] = useState(group.name);
@@ -134,6 +139,47 @@ function GroupMembers({
               <button onClick={() => handleRemove(f.id)}>Otstrani</button>
             </li>
           ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function BalanceList({ balances, friends }) {
+  return (
+    <div>
+      <h2>Balansi</h2>
+
+      {balances.length === 0 ? (
+        <p className="empty-state">Nema clenovi vo ovaa grupa.</p>
+      ) : (
+        <ul className="content-list">
+          {balances.map((b) => {
+            const friend = friends.find((f) => f.id === b.friendId);
+            let text = "izramneto";
+            let color = "gray";
+
+            if (b.balance > 0) {
+              text = "dobiva " + b.balance;
+              color = "green";
+            } else if (b.balance < 0) {
+              text = "dolzi " + Math.abs(b.balance);
+              color = "red";
+            }
+
+            return (
+              <li key={b.friendId}>
+                <strong>{friend ? friend.name : "nepoznat"}</strong>
+                <br />
+                Plateno: {b.totalPaid}
+                <br />
+                Sopstven del: {b.totalShare}
+                <br />
+                Balans: {b.balance}{" "}
+                <span style={{ color: color, fontWeight: "bold" }}>({text})</span>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>
@@ -345,12 +391,20 @@ function GroupDetailsPage({
   const groupExpenses = expenses.filter(
     (expense) => expense.groupId === selectedGroup.id
   );
-  const total = groupExpenses.reduce((sum, expense) => sum + expense.amount, 0);
 
   const memberFriends = groupMembers
     .filter((m) => m.groupId === selectedGroup.id)
     .map((m) => friends.find((f) => f.id === m.friendId))
     .filter(Boolean);
+
+  const balances = calculateGroupBalances(selectedGroup.id, {
+    groupMembers,
+    expenses,
+    expenseShares,
+    settlements,
+  });
+  const total = calculateTotalExpenses(selectedGroup.id, expenses);
+  const remainingDebt = calculateTotalRemainingDebt(balances);
 
   return (
     <section className="page">
@@ -379,6 +433,9 @@ function GroupDetailsPage({
       />
       <p>Datum: {selectedGroup.date}</p>
       <p>Vkupni trosoci: {total}</p>
+      <p>Vkupen preostanat dolg: {remainingDebt}</p>
+
+      <BalanceList balances={balances} friends={friends} />
 
       <GroupMembers
         key={selectedGroup.id}
