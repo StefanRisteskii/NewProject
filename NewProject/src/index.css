@@ -1,113 +1,77 @@
 :root {
-  --text: #526174;
-  --text-h: #17243a;
-  --text-muted: #8793a3;
-  --page-bg: #f4f7fb;
-  --surface: #fff;
-  --bg: #fff;
-  --bg-subtle: #f8fafc;
-  --border: #e1e7ef;
-  --code-bg: #edf2f8;
-  --accent: #4a75d1;
-  --accent-strong: #315fc2;
-  --accent-hover: #264fa9;
-  --accent-bg: #eaf0ff;
-  --accent-border: #b6c8f3;
-  --accent-shadow: rgb(49 95 194 / 18%);
-  --shadow: 0 10px 26px rgb(23 39 70 / 10%);
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 16px/1.5 var(--sans);
-  letter-spacing: 0;
+  --accent-strong: #1717e6;
+  --primary-button: #1717e6;
+  --accent-hover: #1010be;
+  --button-text: #ffffff;
+  --page-background: #ffffff;
+  --surface: #ffffff;
+  --bg-subtle: #f8f9fb;
+  --bg-hover: #f3f4f6;
+  --text-h: #111111;
+  --text: #667085;
+  --text-quiet: #98a2b3;
+  --border: #e4e7ec;
+  --control-border: #d0d5dd;
+  --control-hover-border: #b9c0ca;
+  --success: #16803c;
+  --error: #dc2626;
+  --group-icon-bg: #f4f5f7;
+  --group-icon-border: #eceef1;
+  --group-icon-text: #475467;
+  --avatar-bg: #e9edf2;
+  --avatar-text: #49566b;
+  --avatar-purple-bg: #e9e9f7;
+  --avatar-purple-text: #50517d;
+  --avatar-green-bg: #e1eee8;
+  --avatar-green-text: #38644f;
+  --avatar-orange-bg: #f3e8dc;
+  --avatar-orange-text: #805737;
+  --avatar-extra-bg: #f1f2f4;
+  --shadow-small: 0 1px 2px #1018280a;
+  --shadow-floating: 0 4px 14px #10182812;
+  --shadow-modal: 0 12px 40px #10182820;
+  --modal-backdrop: #10182855;
+  font: 14px/1.5 Inter, Geist, "Segoe UI", Arial, sans-serif;
+  color: var(--text-h);
+  background: var(--page-background);
   color-scheme: light;
-  color: var(--text);
-  background: var(--page-bg);
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #c0cbda;
-    --text-h: #f0f4fa;
-    --text-muted: #8b9bb1;
-    --page-bg: #111a29;
-    --surface: #192538;
-    --bg: #192538;
-    --bg-subtle: #24334a;
-    --border: #2c3b51;
-    --code-bg: #24334a;
-    --accent: #8baeff;
-    --accent-strong: #4c78d7;
-    --accent-hover: #6089e1;
-    --accent-bg: #25395e;
-    --accent-border: #4568a8;
-    --accent-shadow: rgb(0 0 0 / 24%);
-    --shadow: 0 10px 26px rgb(0 0 0 / 22%);
-    color-scheme: dark;
-  }
+:root[data-theme="dark"] {
+  --accent-strong: #a5b4fc;
+  --primary-button: #4f46e5;
+  --accent-hover: #5b52ed;
+  --page-background: #14161b;
+  --surface: #1b1e25;
+  --bg-subtle: #23272f;
+  --bg-hover: #2b3039;
+  --text-h: #f1f3f6;
+  --text: #aeb6c3;
+  --text-quiet: #909aaa;
+  --border: #343a45;
+  --control-border: #48505e;
+  --control-hover-border: #737e90;
+  --success: #69d39c;
+  --error: #ff8282;
+  --group-icon-bg: #292e38;
+  --group-icon-border: #343a45;
+  --group-icon-text: #c5ccd8;
+  --avatar-bg: #343d4b;
+  --avatar-text: #d6e0ee;
+  --avatar-purple-bg: #36334d;
+  --avatar-purple-text: #d4d0f4;
+  --avatar-green-bg: #263e35;
+  --avatar-green-text: #b6e2c9;
+  --avatar-orange-bg: #493b30;
+  --avatar-orange-text: #f2d1b3;
+  --avatar-extra-bg: #2b3039;
+  --shadow-small: 0 1px 2px #00000030;
+  --shadow-floating: 0 6px 18px #00000045;
+  --shadow-modal: 0 12px 40px #00000065;
+  --modal-backdrop: #05070bb3;
+  color-scheme: dark;
 }
-
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-}
-
-#root {
-  min-height: 100vh;
-}
-
-h1,
-h2 {
-  color: var(--text-h);
-  font-family: var(--heading);
-  font-weight: 500;
-}
-
-h1 {
-  margin: 28px 0;
-  font-size: 46px;
-  letter-spacing: -1.4px;
-}
-
-h2 {
-  margin: 0 0 8px;
-  font-size: 22px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-}
-
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-  font-family: var(--mono);
-}
-
-code {
-  padding: 4px 8px;
-  background: var(--code-bg);
-  font-size: 15px;
-  line-height: 135%;
-}
-
-@media (max-width: 640px) {
-  h1 {
-    font-size: 36px;
-  }
-
-  h2 {
-    font-size: 20px;
-  }
-}
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+#root { min-height: 100vh; }
+p { margin: 0; }

@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import ToastNotifications from "./components/ToastNotifications";
 import FriendsPage from "./pages/FriendsPage";
 import GroupsPage from "./pages/GroupsPage";
 import SettlementsPage from "./pages/SettlementsPage";
@@ -19,6 +20,13 @@ import { createSettlementRecord } from "./utils/settlementRecords.js";
 import "./App.css";
 import GroupDetailsPage from "./pages/GroupDetailsPage";
 
+function successToast(current, message) {
+  return {
+    notifications: [...current.notifications, { id: current.nextToastId, message }],
+    nextToastId: current.nextToastId + 1,
+  };
+}
+
 function App() {
   const [state, setState] = useState({
     data: {
@@ -31,12 +39,21 @@ function App() {
       selectedGroupId: null,
     },
     settlementError: "",
+    notifications: [],
+    nextToastId: 1,
   });
-  const { data, settlementError } = state;
+  const { data, settlementError, notifications } = state;
+  const dismissToast = useCallback((id) => {
+    setState((current) => ({
+      ...current,
+      notifications: current.notifications.filter((notification) => notification.id !== id),
+    }));
+  }, []);
 
   const addFriend = (friend) => {
     setState((current) => ({
       ...current,
+      ...successToast(current, "Friend added successfully."),
       data: {
         ...current.data,
         friends: [
@@ -50,6 +67,7 @@ function App() {
   const addGroup = (group) => {
     setState((current) => ({
       ...current,
+      ...successToast(current, "Group created successfully."),
       data: {
         ...current.data,
         groups: [
@@ -63,6 +81,7 @@ function App() {
   const renameGroup = (id, name) => {
     setState((current) => ({
       ...current,
+      ...successToast(current, "Group updated successfully."),
       data: {
         ...current.data,
         groups: current.data.groups.map((group) =>
@@ -75,6 +94,7 @@ function App() {
   const addGroupMember = (groupMember) => {
     setState((current) => ({
       ...current,
+      ...successToast(current, "Member added successfully."),
       data: {
         ...current.data,
         groupMembers: [
@@ -88,6 +108,7 @@ function App() {
   const removeGroupMember = (groupId, friendId) => {
     setState((current) => ({
       ...current,
+      ...successToast(current, "Member removed successfully."),
       data: {
         ...current.data,
         groupMembers: current.data.groupMembers.filter(
@@ -120,6 +141,7 @@ function App() {
 
       return {
         ...current,
+        ...successToast(current, "Expense added successfully."),
         data: {
           ...current.data,
           expenses: [...current.data.expenses, records.expense],
@@ -141,6 +163,8 @@ function App() {
       }
 
       return {
+        ...current,
+        ...successToast(current, "Payment recorded successfully."),
         data: {
           ...current.data,
           settlements: [...current.data.settlements, result.settlement],
@@ -152,6 +176,7 @@ function App() {
 
   const selectGroup = useCallback((groupId) => {
     setState((current) => ({
+      ...current,
       data: { ...current.data, selectedGroupId: groupId },
       settlementError: "",
     }));
@@ -206,6 +231,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <ToastNotifications notifications={notifications} onDismiss={dismissToast} />
       </div>
     </BrowserRouter>
   );
