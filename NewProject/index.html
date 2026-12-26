@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SplitIt</title>
+    <script>
+      let theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      try {
+        const savedTheme = localStorage.getItem("splitit-theme");
+        if (savedTheme === "light" || savedTheme === "dark") theme = savedTheme;
+      } catch {
+        // Follow the system preference if storage is unavailable.
+      }
+      document.documentElement.dataset.theme = theme;
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import GroupSelector from "../components/GroupSelector";
+import PageHeader from "../components/PageHeader";
 import SettlementList from "../components/SettlementList";
 import Icon from "../components/Icon";
 import { calculateSettlementSummary } from "../utils/settlementRecords";
@@ -14,8 +15,7 @@ export default function SettlementsPage({ groups, friends, groupMembers, expense
   const groupSettlements = settlements.filter(payment => payment.groupId === selectedGroup?.id);
   const error = settlementError || summary?.error;
   return <section className="page">
-    <h1>Settle Up</h1>
-    <div className="toolbar"><GroupSelector id="settlement-group" groups={groups} selectedGroupId={selectedGroup?.id} onSelectGroup={onSelectGroup}/></div>
+    <PageHeader title="Settle Up" action={<GroupSelector id="settlement-group" groups={groups} selectedGroupId={selectedGroup?.id} onSelectGroup={onSelectGroup}/>}/>
     {error && <p className="error" role="alert">{error}</p>}
     {!selectedGroup ? <p className="empty-state">Select a group to view payments.</p> : <>
       {!summary.error && <>

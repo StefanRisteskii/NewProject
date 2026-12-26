@@ -1,7 +1,10 @@
-import { createPortal } from "react-dom";
 import Icon from "./Icon";
 
-export default function PageAction({ target, children, onClick, disabled = false }) {
-  const button = <button type="button" onClick={onClick} disabled={disabled}><Icon name="plus"/>{children}</button>;
-  return target ? createPortal(button, target) : null;
+export default function PageAction({ icon = "plus", children, onClick, disabled = false }) {
+  return (
+    <button type="button" className="primary-action" onClick={onClick} disabled={disabled}>
+      <Icon name={icon} size={18}/>
+      {children}
+    </button>
+  );
 }

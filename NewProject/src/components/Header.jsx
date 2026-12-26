@@ -1,19 +1,20 @@
 import { NavLink, useLocation } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
-export default function Header({ actionRef }) {
+export default function Header() {
   const { pathname } = useLocation();
   return (
     <header className="app-header">
       <div className="header-inner">
         <NavLink className="brand" to="/groups">
-          <img src="/favicon.svg" alt="" width="28" height="28" /> SplitIt
+          <span className="brand-mark" aria-hidden="true"/> SplitIt
         </NavLink>
         <nav className="app-nav" aria-label="Main navigation">
           <NavLink to="/groups" className={({ isActive }) => isActive || pathname === "/group-details" ? "active" : ""}>My Groups</NavLink>
           <NavLink to="/friends">Friends</NavLink>
           <NavLink to="/settlements">Settle Up</NavLink>
         </nav>
-        <div className="header-action" ref={actionRef} />
+        <ThemeToggle/>
       </div>
     </header>
   );

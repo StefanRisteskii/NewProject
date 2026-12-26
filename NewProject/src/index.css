@@ -1,19 +1,76 @@
 :root {
   --accent-strong: #1717e6;
+  --primary-button: #1717e6;
   --accent-hover: #1010be;
+  --button-text: #ffffff;
+  --page-background: #ffffff;
   --surface: #ffffff;
   --bg-subtle: #f8f9fb;
+  --bg-hover: #f3f4f6;
   --text-h: #111111;
   --text: #667085;
+  --text-quiet: #98a2b3;
   --border: #e4e7ec;
+  --control-border: #d0d5dd;
+  --control-hover-border: #b9c0ca;
   --success: #16803c;
   --error: #dc2626;
+  --group-icon-bg: #f4f5f7;
+  --group-icon-border: #eceef1;
+  --group-icon-text: #475467;
+  --avatar-bg: #e9edf2;
+  --avatar-text: #49566b;
+  --avatar-purple-bg: #e9e9f7;
+  --avatar-purple-text: #50517d;
+  --avatar-green-bg: #e1eee8;
+  --avatar-green-text: #38644f;
+  --avatar-orange-bg: #f3e8dc;
+  --avatar-orange-text: #805737;
+  --avatar-extra-bg: #f1f2f4;
+  --shadow-small: 0 1px 2px #1018280a;
+  --shadow-floating: 0 4px 14px #10182812;
+  --shadow-modal: 0 12px 40px #10182820;
+  --modal-backdrop: #10182855;
   font: 14px/1.5 Inter, Geist, "Segoe UI", Arial, sans-serif;
   color: var(--text-h);
-  background: var(--surface);
+  background: var(--page-background);
   color-scheme: light;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+}
+:root[data-theme="dark"] {
+  --accent-strong: #a5b4fc;
+  --primary-button: #4f46e5;
+  --accent-hover: #5b52ed;
+  --page-background: #14161b;
+  --surface: #1b1e25;
+  --bg-subtle: #23272f;
+  --bg-hover: #2b3039;
+  --text-h: #f1f3f6;
+  --text: #aeb6c3;
+  --text-quiet: #909aaa;
+  --border: #343a45;
+  --control-border: #48505e;
+  --control-hover-border: #737e90;
+  --success: #69d39c;
+  --error: #ff8282;
+  --group-icon-bg: #292e38;
+  --group-icon-border: #343a45;
+  --group-icon-text: #c5ccd8;
+  --avatar-bg: #343d4b;
+  --avatar-text: #d6e0ee;
+  --avatar-purple-bg: #36334d;
+  --avatar-purple-text: #d4d0f4;
+  --avatar-green-bg: #263e35;
+  --avatar-green-text: #b6e2c9;
+  --avatar-orange-bg: #493b30;
+  --avatar-orange-text: #f2d1b3;
+  --avatar-extra-bg: #2b3039;
+  --shadow-small: 0 1px 2px #00000030;
+  --shadow-floating: 0 6px 18px #00000045;
+  --shadow-modal: 0 12px 40px #00000065;
+  --modal-backdrop: #05070bb3;
+  color-scheme: dark;
 }
 body { margin: 0; min-width: 320px; min-height: 100vh; }
 #root { min-height: 100vh; }
