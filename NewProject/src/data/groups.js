@@ -1,23 +1,23 @@
-// Почетни податоци – SplitIt
+// Initial data – SplitIt
 export const groups = [
   {
     "id": 1,
-    "name": "Пица со друштвото",
+    "name": "Pizza with friends",
     "date": "2026-12-05"
   },
   {
     "id": 2,
-    "name": "Кино вечер",
+    "name": "Movie night",
     "date": "2026-12-06"
   },
   {
     "id": 3,
-    "name": "Патување во Охрид",
+    "name": "Trip to Ohrid",
     "date": "2026-12-19"
   },
   {
     "id": 4,
-    "name": "Роденденски подарок",
+    "name": "Birthday gift",
     "date": "2026-12-20"
   }
 ];

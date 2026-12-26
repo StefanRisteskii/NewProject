@@ -1,4 +1,4 @@
-// Почетни податоци – SplitIt
+// Initial data – SplitIt
 export const groupMembers = [
   {
     "id": 1,

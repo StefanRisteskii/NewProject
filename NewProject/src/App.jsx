@@ -33,6 +33,7 @@ function App() {
     settlementError: "",
   });
   const { data, settlementError } = state;
+  const [actionTarget, setActionTarget] = useState(null);
 
   const addFriend = (friend) => {
     setState((current) => ({
@@ -160,19 +161,20 @@ function App() {
   return (
     <BrowserRouter>
       <div className="app-shell">
-        <Header />
+        <Header actionRef={setActionTarget} />
         <main className="app-main">
           <Routes>
             <Route path="/" element={<Navigate to="/groups" replace />} />
             <Route
               path="/friends"
-              element={<FriendsPage {...data} onAddFriend={addFriend} />}
+              element={<FriendsPage {...data} actionTarget={actionTarget} onAddFriend={addFriend} />}
             />
             <Route
               path="/groups"
               element={
                 <GroupsPage
                   {...data}
+                  actionTarget={actionTarget}
                   onAddGroup={addGroup}
                   onOpenGroup={selectGroup}
                 />
@@ -184,6 +186,7 @@ function App() {
                 <GroupDetailsPage
                   {...data}
                   onSelectGroup={selectGroup}
+                  actionTarget={actionTarget}
                   onRename={renameGroup}
                   onAddGroupMember={addGroupMember}
                   onRemoveGroupMember={removeGroupMember}

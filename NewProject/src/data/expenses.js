@@ -1,44 +1,44 @@
-// Почетни податоци – SplitIt
+// Initial data – SplitIt
 export const expenses = [
   {
     "id": 1,
     "groupId": 1,
-    "description": "Пици",
+    "description": "Pizza",
     "amount": 900,
     "paidById": 1
   },
   {
     "id": 2,
     "groupId": 1,
-    "description": "Пијалаци",
+    "description": "Drinks",
     "amount": 300,
     "paidById": 2
   },
   {
     "id": 3,
     "groupId": 2,
-    "description": "Билети за кино",
+    "description": "Movie tickets",
     "amount": 1200,
     "paidById": 2
   },
   {
     "id": 4,
     "groupId": 2,
-    "description": "Пуканки",
+    "description": "Popcorn",
     "amount": 300,
     "paidById": 4
   },
   {
     "id": 5,
     "groupId": 3,
-    "description": "Резервација за превоз",
+    "description": "Transport booking",
     "amount": 1500,
     "paidById": 7
   },
   {
     "id": 6,
     "groupId": 3,
-    "description": "Заедничка ужина",
+    "description": "Shared snack",
     "amount": 101,
     "paidById": 5
   }

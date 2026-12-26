@@ -1,10 +1,5 @@
-function FriendCard({ friend }) {
-    return (
-        <div className="friend-card">
-            <h3>{friend.name}</h3>
-            <p>@{friend.nickname}</p>
-        </div>
-    );
-}
+import Avatar from "./Avatar";
 
-export default FriendCard;
+export default function FriendCard({ friend, groupCount }) {
+  return <tr><td><div className="identity"><Avatar friend={friend}/><strong>{friend.name}</strong></div></td><td className="muted">@{friend.nickname}</td><td>{groupCount} {groupCount === 1 ? "group" : "groups"}</td></tr>;
+}
